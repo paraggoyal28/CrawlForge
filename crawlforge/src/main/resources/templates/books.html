@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CrawlForge - Books Catalog</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+    <header>
+        <h1><a th:href="@{/api/v1/books}">CrawlForge Books</a></h1>
+        <form th:action="@{/api/v1/books/crawl}" method="POST">
+            <button type="submit" class="crawl-btn" th:disabled="${crawlerRunning}"
+                    th:text="${crawlerRunning ? 'Crawling... ': 'Start Crawl'}">Start Crawl</button>
+        </form>
+    </header>
+    <div class="alert" th:if="${message}" th:text="${message}"></div>
+
+    <div class="status-bar">
+        <span><strong>Total Books in MySQL: </strong><span th:text="${totalBooks}">0</span></span>
+        <span th:if="${crawlerRunning}"><strong>Status:</strong> Running (Pages visited: <span th:text="${visitedCount}">0</span>, Saved: <span th:text="${savedBooksCount}">0</span></span>
+        <span th:unless="${crawlerRunning}"><strong>Status:</strong>Idle</span>
+    </div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h2>Categories</h2>
+            <ul>
+                <li>
+                    <a th:href="@{/api/v1/books}" th:classappend="${selectedCategory == null ? 'active' : ''}">All Books</a>
+                    <span th:text="${totalBooks}">0</span>
+                </li>
+                <li th:each="cat: ${categories}">
+                    <a th:href="@{/api/v1/books?(category=${cat[0]})}"
+                       th:text="${cat[0]}"
+                       th:classappend="${selectedCategory == cat[0] ? 'active' : ''}">Category</a>
+                    <span th:text="${cat[1]}">0</span>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="content">
+            <div class="grid" th:if="${!booksPage.empty}">
+                <div class="card" th:each="book: ${booksPage.content}">
+                    <div>
+                        <a th:href="@{/api/v1/books/{id}(id=${book.id})}">
+                            <img th:src="${book.imageUrl}" th:alt="${book.title}" />
+                        </a>
+                        <div class="stars" th:if="${book.rating != null}">
+                            <span th:each="i : ${#numbers.sequence(1, 5)}"
+                                  th:text="${i <= book.rating ? '★' : '☆'}"></span>
+                        </div>
+                        <h4 class="card-title">
+                            <a th:href="@{api/v1/books/{id}(id=${book.id})}" th:text="${book.title}">Book Title</a>
+                        </h4>
+                    </div>
+                    <div>
+                        <div class="price" th:text="${book.price != null ? '£' + book.price : 'N/A'}">£0.00</div>
+                        <div class="stock" th:text="${book.availability}">In Stock</div>
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${booksPage.empty}">No books in the database yet. Click <strong>Start Crawl</strong> above to scrape books.toscrape.com.</p>
+
+            <div class="pagination" th:if="${booksPage.totalPages > 1}">
+                <a th:if="${booksPage.hasPrevious()}"
+                    th:href="@{/api/v1/books?(page=${booksPage.number-1}, category=${selectedCategory})}">Previous</a>
+                <span>Page <span th:text="${booksPage.number+1}">1</span> of <span th:text="${booksPage.totalPages}">1</span></span>
+                <a th:if="${booksPage.hasNext()}"
+                   th:href="@{/api/v1/books?(page=${booksPage.number+1}, category=${selectedCategory})}">Next</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

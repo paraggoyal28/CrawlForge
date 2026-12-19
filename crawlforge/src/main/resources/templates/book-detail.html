@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${book.title}">Book Detail</title>
+    <link rel="stylesheet" th:href="@{/css/bookstyle.css}" />
+</head>
+<body>
+    <header>
+        <a th:href="@{/api/v1/books}"><- Back to Books catalog</a>
+    </header>
+    <div class="container">
+        <div class="top">
+            <img th:src="${book.imageUrl}" th:alt="${book.title}"/>
+            <div>
+                <p style="font-size: 13px; color: #7f8c8d;" th:text="${book.category}">Category</p>
+                <h1 style="margin: 4px 0 8px;" th:text="${book.title}">Title</h1>
+                <div class="stars" th:if="${book.rating != null}">
+                    <span th:each="i : ${#numbers.sequence(1, 5)}"
+                          th:text="${i <= book.rating ? '★' : '☆'}"></span>
+                </div>
+                <div class="price" th:text="${book.price != null ? '£' + book.price : 'N/A'}">£0.00</div>
+                <p style="color: #27ae60;" th:text="${book.availability}">In stock</p>
+                <p><a th:href="${book.sourceUrl}" target="_blank">View Original Page</a></p>
+            </div>
+        </div>
+        <h3>Product Description</h3>
+        <p th:text="${book.description != null ? book.description: 'No description available.'}"></p>
+        <h3>Product Information</h3>
+        <table>
+            <tr><th>UPC</th><td th:text="${book.upc}">-</td></tr>
+            <tr><th>Product Type</th><td th:text="${book.productType}">-</td></tr>
+            <tr><th>Price (excl. tax)</th><td th:text="${book.priceExclTax != null ? '£' + book.priceExclTax : '-'}">-</td></tr>
+            <tr><th>Tax</th><td th:text="${book.tax != null ? '£' + book.tax : '-'}">-</td></tr>
+            <tr><th>Availability</th><td th:text="${book.availability}">-</td></tr>
+            <tr><th>Stock Count</th><td th:text="${book.stockCount}">-</td></tr>
+            <tr><th>Number of reviews</th><td th:text="${book.numReviews}">-</td></tr>
+        </table>
+    </div>
+</body>
+</html>

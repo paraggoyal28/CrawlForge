@@ -1,0 +1,11 @@
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f7f7f7; color: #333; }
+header { background: #2c3e50; color: #fff; padding: 14px 28px; }
+header a { color: #fff; text-decoration: none; font-weight: 600; }
+.container { max-width: 960px; margin: 28px auto; background: #fff; border: 1px solid #e1e1e1; border-radius: 4px; padding: 24px; }
+.top { display: flex; gap: 28px; }
+.top img { width: 260px; height: auto; border: 1px solid #eee; border-radius: 4px; }
+.price { color: #27ae60; font-size: 24px; font-weight: 700; margin: 8px 0; }
+.stars { color: #e67e22; font-size: 18px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
+th { width: 200px; background: #fafafa; }
