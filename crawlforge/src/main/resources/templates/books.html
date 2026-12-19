@@ -8,10 +8,13 @@
 <body>
     <header>
         <h1><a th:href="@{/api/v1/books}">CrawlForge Books</a></h1>
+        <div style="display: flex; justify-content: space-between;">
         <form th:action="@{/api/v1/books/crawl}" method="POST">
             <button type="submit" class="crawl-btn" th:disabled="${crawlerRunning}"
                     th:text="${crawlerRunning ? 'Crawling... ': 'Start Crawl'}">Start Crawl</button>
         </form>
+        <a class="export-btn" type="submit" th:href="${selectedCategory != null ? '/api/v1/books/export?category=' + selectedCategory : '/api/v1/books/export'}">Export</a>
+        </div>
     </header>
     <div class="alert" th:if="${message}" th:text="${message}"></div>
 
